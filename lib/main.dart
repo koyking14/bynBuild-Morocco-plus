@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
@@ -118,10 +119,10 @@ class _MainShellState extends State<MainShell> {
       HomePage(apiKey: apiKey, favorites: favorites, onFav: toggleFav, selected: selected),
       MatchesPage(apiKey: apiKey),
       TeamsPage(selected: selected, onChanged: (s) async { setState(() { selected..clear()..addAll(s); }); final p = await SharedPreferences.getInstance(); await p.setStringList('selected', s.toList()); }),
-      NewsPage(),
+      const NewsPage(),
       SettingsPage(apiKey: apiKey, onSave: saveKey, alerts: alerts, onAlerts: (v) async { final p = await SharedPreferences.getInstance(); await p.setBool('alerts', v); setState(() => alerts = v); }, onTheme: widget.onTheme),
     ];
-    return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+    return Directionality(textDirection: ui.TextDirection.rtl, child: Scaffold(
       appBar: AppBar(
         title: Row(children: [Container(width: 34, height: 34, decoration: BoxDecoration(color: red, borderRadius: BorderRadius.circular(10)), child: const Center(child: Text('★', style: TextStyle(color: Colors.white, fontSize: 23)))), const SizedBox(width: 10), const Text('المغرب+', style: TextStyle(fontWeight: FontWeight.w900))]),
         actions: [IconButton(onPressed: widget.onTheme, icon: const Icon(Icons.dark_mode_outlined))],
