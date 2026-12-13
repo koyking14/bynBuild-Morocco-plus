@@ -19,7 +19,17 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: |
-          flutter create --platforms=android .
+          # Pin the Dart package/project name; Flutter otherwise may infer it
+          # from the GitHub repository directory name (which can be invalid).
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import re
+          p = Path("pubspec.yaml")
+          s = p.read_text()
+          s = re.sub(r"(?m)^name:\s*.*$", "name: morocco_plus", s, count=1)
+          p.write_text(s)
+          PYCODE
+          flutter create --project-name morocco_plus --platforms=android .
           rm -rf test
           python3 - <<'PY'
           from pathlib import Path
